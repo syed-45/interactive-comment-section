@@ -13,7 +13,7 @@ export const WriteReply = ({isReplyOpen, setIsReplyOpen, replyFn, id}: IWriteRep
     const [replyTxt, setReplyTxt] = useState('')
     
     return <>
-            <form className={`${isReplyOpen ? "block opacity-100" : "hidden opacity-0"} transition transition-discrete duration-400 starting:opacity-0 bg-white p-6 mb-3 rounded-lg w-full shadow-xs flex items-start`}>
+            <form className={`${isReplyOpen ? "block" : "hidden"} bg-white p-6 mb-3 rounded-lg w-full shadow-xs flex items-start`}>
                 <Image src={`/avatars/image-${currentUser.username}.png`} alt={`${currentUser.username}-avatar`} height={1000} width={1000} className="size-9 mr-3"/>
                 <textarea
                     className="grow px-6 py-3 border-2 border-Grey-100 h-26 sm:h-32 rounded-xl cursor-pointer focus:cursor-auto"

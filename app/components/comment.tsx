@@ -1,25 +1,13 @@
 import { useState } from "react"
-import { IReply } from "../page"
 import { CommentMain } from "./comment-main"
 import { LikeDislikeCounter } from "./like-dislike-counter"
 import { Replies } from "./replies"
 import { WriteReply } from "./write-reply"
 import { EditDeleteBtns } from "./edit-delete-btns"
 import { ReplyBtn } from "./reply-btn"
+import { ICommentProps } from "../types"
 
-export interface IComment {
-    id: string
-    date: string,
-    name: string,
-    numOfLikes: number,
-    comment: string
-    isOwnComment: boolean
-    deleteFn: (id: string) => void,
-    replyFn(replyText: string, commentId: string): void
-    replies: IReply[],
-}
-
-export const Comment = ({id, comment, date, name, numOfLikes, isOwnComment, deleteFn, replies, replyFn}: IComment) => {
+export const Comment = ({id, comment, date, name, numOfLikes, isOwnComment, deleteFn, replies, replyFn}: ICommentProps) => {
     const [isReplyOpen, setIsReplyOpen] = useState(false)
     const [isEditable, setIsEditable] = useState(false)
 

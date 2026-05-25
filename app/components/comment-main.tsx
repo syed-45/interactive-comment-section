@@ -1,11 +1,11 @@
 import Image from "next/image"
-import { IComment } from "./comment"
 import { Dispatch, SetStateAction, useState } from "react"
 import { calculateTimePosted } from "../utils"
 import { ReplyBtn } from "./reply-btn"
 import { EditDeleteBtns } from "./edit-delete-btns"
+import { ICommentProps } from "../types"
 
-type ICommentMain = Pick<IComment, "name" | "date" | "isOwnComment" | "comment" | "deleteFn" | "id" > & {
+type ICommentMain = Pick<ICommentProps, "name" | "date" | "isOwnComment" | "comment" | "deleteFn" | "id" > & {
     isReplyOpen: boolean,
     setIsReplyOpen: Dispatch<SetStateAction<boolean>>
     isEditable: boolean,

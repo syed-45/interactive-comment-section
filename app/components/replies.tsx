@@ -1,14 +1,14 @@
-import { IReply } from "../page"
 import { Comment } from "./comment"
 import { currentUser } from '../../data.json'
+import { IReply } from "../types"
 
-interface IReplies {
+interface IRepliesProps {
     replies: IReply[]
     deleteFn: (id: string) => void,
     replyFn(replyText: string, commentId: string): void
 }
 
-export const Replies = ({replies, deleteFn, replyFn}: IReplies) => {
+export const Replies = ({replies, deleteFn, replyFn}: IRepliesProps) => {
     return (
         <div className="w-full my-3 flex">
             <div className="mx-3 sm:mx-7 min-w-1 rounded-sm min-h-full bg-[#EBECF0]"></div>
